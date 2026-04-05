@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Государственный Экзамен | Русская Филология</title>
+    <meta name="description"
+        content="Тестовые задания государственного экзамена по направлению 5120100 — Филология (Русский язык). НамГУ 2025–2026." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header" id="site-header">
+        <div class="header-brand">
+            <div class="logo-icon">📚</div>
+            <div>
+                <span class="brand-name">Русская Филология</span>
+                <small class="brand-sub">Государственный Экзамен · НамГУ</small>
+            </div>
+        </div>
+        <div class="header-timer hidden" id="header-timer">
+            <span class="timer-icon">⏱</span>
+            <span id="timer-display">60:00</span>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main-wrapper">
+        <div class="quiz-container" id="app">
+
+            <!-- WELCOME SCREEN -->
+            <section id="welcome-screen" class="fade-in">
+                <div class="welcome-badge">🎓 НамГУ · 2025–2026</div>
+                <h1 class="welcome-title">Тестовые задания<br />Государственного Экзамена</h1>
+                <p class="welcome-subtitle">
+                    Направление: 5120100 — Филология и обучение языкам (Русский язык).<br />
+                    Дисциплина: Современный русский язык.
+                </p>
+                <div class="welcome-stats">
+                    <div class="stat-card">
+                        <div class="stat-num">100</div>
+                        <div class="stat-label">Вопросов</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">60</div>
+                        <div class="stat-label">Минут</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">4</div>
+                        <div class="stat-label">Варианта ответа</div>
+                    </div>
+                </div>
+                <div class="welcome-rules">
+                    <p>⚠️ <strong>Важно:</strong> Неотвеченные вопросы засчитываются как неверные. Варианты ответов
+                        перемешаны случайным образом.</p>
+                </div>
+                <button class="btn-start" id="btn-start-quiz">▶ Начать тестирование</button>
+            </section>
+
+            <!-- QUIZ SCREEN -->
+            <section id="quiz-screen" class="hidden">
+                <div class="progress-section">
+                    <div class="progress-header">
+                        <span class="progress-label">Прогресс</span>
+                        <span class="progress-fraction" id="progress-text">Вопрос 1 из 100</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progress-bar" style="width:1%"></div>
+                    </div>
+                </div>
+
+                <div class="question-nav" id="question-nav"></div>
+
+                <div class="question-card fade-in" id="question-card">
+                    <div class="question-card-header">
+                        <span class="question-badge" id="q-badge">Вопрос 1</span>
+                        <span class="question-topic">Современный русский язык</span>
+                    </div>
+                    <div class="question-body">
+                        <div class="question-text" id="question-text">Загрузка...</div>
+                        <div class="options-list" id="options-list"></div>
+                    </div>
+                </div>
+
+                <div class="action-bar" id="action-bar">
+                    <button class="btn btn-secondary" id="btn-prev">← Назад</button>
+                    <button class="btn btn-warning" id="btn-skip">⏭ Пропустить</button>
+                    <button class="btn btn-primary" id="btn-next">Вперёд →</button>
+                    <button class="btn btn-danger" id="btn-finish" style="margin-left:auto">🏁 Завершить</button>
+                </div>
+            </section>
+
+            <!-- RESULTS SCREEN -->
+            <section id="results-screen" class="hidden fade-in">
+                <div class="results-card">
+                    <div class="results-header">
+                        <span class="univ-logo">🏛</span>
+                        <h2>Наманганский государственный университет</h2>
+                        <p>Результаты государственного экзамена · 2025–2026</p>
+                    </div>
+                    <div class="score-display">
+                        <div class="score-circle" id="score-circle">
+                            <span class="score-num" id="score-num">0</span>
+                            <span class="score-denom">из 100</span>
+                        </div>
+                        <div class="grade-badge" id="grade-badge">Результат</div>
+                        <div class="grade-msg" id="grade-msg"></div>
+                    </div>
+                    <div class="results-stats">
+                        <div class="result-stat correct-stat">
+                            <div class="rs-num" id="res-correct">0</div>
+                            <div class="rs-label">✅ Верно</div>
+                        </div>
+                        <div class="result-stat wrong-stat">
+                            <div class="rs-num" id="res-wrong">0</div>
+                            <div class="rs-label">❌ Неверно / Не отвечено</div>
+                        </div>
+                        <div class="result-stat pct-stat">
+                            <div class="rs-num" id="res-pct">0%</div>
+                            <div class="rs-label">📊 Результат</div>
+                        </div>
+                    </div>
+                    <div class="cta-section">
+                        <div class="cta-title">📸 Отправьте результат администратору</div>
+                        <div class="cta-sub">
+                            Сделайте скриншот этой страницы, затем отправьте его администратору:<br />
+                            <span class="cta-highlight">+998 93 670 86 15</span> через Telegram.
+                        </div>
+                        <a class="btn-telegram" href="https://t.me/+998936708615" target="_blank"
+                            rel="noopener noreferrer">
+                            <span class="tg-icon">✈️</span>
+                            Написать Admin в Telegram
+                        </a>
+                        <div class="cta-note">
+                            ⚠️ Пожалуйста, сначала сделайте скриншот этой страницы,<br />
+                            затем нажмите кнопку и отправьте скриншот на номер +998 93 670 86 15.
+                        </div>
+                    </div>
+                    <div class="results-footer">
+                        <button class="btn btn-secondary" id="btn-review">🔍 Просмотр ответов</button>
+                        <button class="btn btn-primary" id="btn-restart">🔄 Пересдать</button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        © 2025–2026 Наманганский государственный университет · Кафедра русской филологии
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
